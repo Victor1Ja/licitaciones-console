@@ -1,0 +1,109 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-2: #1e222b;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --muted: #9aa3b2;
+  --accent: #4c8dff;
+  --ok: #35c07f;
+  --warn: #f2b544;
+  --danger: #ef5f5f;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --panel-2: #f0f2f5;
+    --border: #dde1e8;
+    --text: #171a21;
+    --muted: #5d6675;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.app { max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+header.top {
+  display: flex; align-items: baseline; gap: 20px;
+  border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+header.top h1 { font-size: 17px; margin: 0; letter-spacing: -0.2px; }
+header.top nav { display: flex; gap: 4px; }
+header.top nav a {
+  padding: 6px 12px; border-radius: 6px; color: var(--muted); font-weight: 500;
+}
+header.top nav a.active { background: var(--panel-2); color: var(--text); }
+header.top nav a:hover { text-decoration: none; color: var(--text); }
+
+.stats { margin-left: auto; display: flex; gap: 16px; color: var(--muted); font-size: 12px; }
+.stats b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.toolbar {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+}
+input, select, button {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th {
+  background: var(--panel-2); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--muted); font-weight: 600;
+  position: sticky; top: 0; z-index: 1;
+}
+tbody tr:hover { background: var(--panel-2); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.truncate, th.truncate { max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; border: 1px solid transparent;
+}
+.badge.ok { background: rgba(53,192,127,.14); color: var(--ok); border-color: rgba(53,192,127,.3); }
+.badge.warn { background: rgba(242,181,68,.14); color: var(--warn); border-color: rgba(242,181,68,.3); }
+.badge.danger { background: rgba(239,95,95,.14); color: var(--danger); border-color: rgba(239,95,95,.3); }
+.badge.muted { background: var(--panel-2); color: var(--muted); border-color: var(--border); }
+
+.pager { display: flex; gap: 10px; align-items: center; padding: 10px 12px; color: var(--muted); }
+.muted { color: var(--muted); }
+.empty, .loading { padding: 28px; text-align: center; color: var(--muted); }
+.err { padding: 14px; color: var(--danger); }
+
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; min-width: 130px; }
+.card .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+.card .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.hook {
+  background: var(--panel-2); border-left: 3px solid var(--accent);
+  padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; line-height: 1.5;
+}

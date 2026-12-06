@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.dump
+*.csv
+node_modules/
+web/dist/
+.DS_Store
+
+# Pliegos / client docs must never live in this repo (see bidding/pliegos/)
+*.pdf
